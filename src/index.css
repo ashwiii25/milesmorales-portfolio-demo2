@@ -1,0 +1,323 @@
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-comic: "Bangers", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+
+  --color-neon-red: #FF003C;
+  --color-electric-blue: #00E5FF;
+  --color-neon-purple: #6C00FF;
+  --color-neon-yellow: #FFD500;
+  --color-neon-green: #00FF66;
+  --color-spider-black: #050505;
+  --color-spider-dark: #121212;
+}
+
+@layer base {
+  body {
+    @apply bg-spider-black text-white font-sans overflow-x-hidden antialiased selection:bg-neon-red selection:text-white;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.03)"/></svg>');
+    background-size: 4px 4px;
+    cursor: none; /* We will use a custom cursor */
+  }
+}
+
+.pattern-lines {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(255, 255, 255, 0.2) 10px,
+    rgba(255, 255, 255, 0.2) 20px
+  );
+}
+.halftone-bg {
+  background-image: radial-gradient(circle, #FF003C 1px, transparent 1.5px), radial-gradient(circle, #00E5FF 1px, transparent 1.5px);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.halftone-border {
+  background-image: radial-gradient(circle, #fff 1.5px, transparent 2px);
+  background-size: 8px 8px;
+}
+
+/* CMYK Split Glitch Text */
+.glitch-text {
+  position: relative;
+  display: inline-block;
+  color: #fff;
+  z-index: 1;
+}
+.glitch-text::before, .glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: none;
+}
+.glitch-text::before {
+  left: 4px;
+  text-shadow: -2px 0 var(--color-neon-red);
+  animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+  mix-blend-mode: screen;
+}
+.glitch-text::after {
+  left: -4px;
+  text-shadow: 2px 0 var(--color-electric-blue);
+  animation: glitch-anim-2 3s infinite linear alternate-reverse;
+  mix-blend-mode: screen;
+}
+
+@keyframes glitch-anim-1 {
+  0%   { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+  20%  { clip-path: inset(60% 0 10% 0); transform: translate(2px, -1px); }
+  40%  { clip-path: inset(40% 0 50% 0); transform: translate(-2px, 2px); }
+  60%  { clip-path: inset(80% 0 5% 0); transform: translate(2px, -2px); }
+  80%  { clip-path: inset(10% 0 70% 0); transform: translate(-1px, 1px); }
+  100% { clip-path: inset(30% 0 40% 0); transform: translate(1px, -1px); }
+}
+
+@keyframes glitch-anim-2 {
+  0%   { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); }
+  20%  { clip-path: inset(30% 0 20% 0); transform: translate(-2px, 2px); }
+  40%  { clip-path: inset(70% 0 10% 0); transform: translate(1px, -2px); }
+  60%  { clip-path: inset(20% 0 50% 0); transform: translate(-2px, 1px); }
+  80%  { clip-path: inset(50% 0 30% 0); transform: translate(2px, -1px); }
+  100% { clip-path: inset(5% 0 80% 0); transform: translate(-1px, 2px); }
+}
+
+.hero-glitch-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.3) 2px, rgba(0,0,0,0.3) 4px);
+  animation: hero-glitch-flash 8s infinite linear;
+}
+
+.hero-glitch-h {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background-color: var(--color-neon-red);
+  mix-blend-mode: color-dodge;
+  clip-path: inset(50% 0 50% 0);
+  opacity: 0;
+  animation: hero-glitch-anim-h 9s infinite steps(1);
+}
+
+.hero-glitch-h-2 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background-color: var(--color-electric-blue);
+  mix-blend-mode: color-dodge;
+  clip-path: inset(50% 0 50% 0);
+  opacity: 0;
+  animation: hero-glitch-anim-h-2 11s infinite steps(1);
+}
+
+.hero-glitch-v {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background-color: var(--color-neon-purple);
+  mix-blend-mode: color-dodge;
+  clip-path: inset(0 50% 0 50%);
+  opacity: 0;
+  animation: hero-glitch-anim-v 13s infinite steps(1);
+}
+
+.hero-glitch-v-2 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background-color: var(--color-neon-yellow);
+  mix-blend-mode: color-dodge;
+  clip-path: inset(0 50% 0 50%);
+  opacity: 0;
+  animation: hero-glitch-anim-v-2 12s infinite steps(1);
+}
+
+.hero-glitch-box {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background-color: #fff;
+  mix-blend-mode: overlay;
+  opacity: 0;
+  animation: hero-glitch-anim-box 8s infinite steps(1);
+}
+
+.hero-glitch-box-2 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background-color: var(--color-neon-red);
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  animation: hero-glitch-anim-box-2 14s infinite steps(1);
+}
+
+.hero-glitch-h-3 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background-color: var(--color-neon-green);
+  mix-blend-mode: color-dodge;
+  clip-path: inset(50% 0 50% 0);
+  opacity: 0;
+  animation: hero-glitch-anim-h-3 10.5s infinite steps(1);
+}
+
+.hero-glitch-v-3 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background-color: var(--color-neon-green);
+  mix-blend-mode: color-dodge;
+  clip-path: inset(0 50% 0 50%);
+  opacity: 0;
+  animation: hero-glitch-anim-v-3 15s infinite steps(1);
+}
+
+.hero-glitch-box-3 {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 21;
+  background-color: var(--color-neon-green);
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  animation: hero-glitch-anim-box-3 11s infinite steps(1);
+}
+
+@keyframes hero-glitch-flash {
+  0%, 95%, 100% { opacity: 0; filter: none; }
+  96% { opacity: 0.6; filter: hue-rotate(90deg) invert(1); transform: translateX(-5px); }
+  97% { opacity: 0; filter: none; }
+  98% { opacity: 0.8; filter: contrast(200%) brightness(150%); transform: translateX(5px); }
+  99% { opacity: 0.2; transform: translateY(-5px); }
+}
+
+@keyframes hero-glitch-anim-h {
+  0%, 94%, 100% { clip-path: inset(50% 0 50% 0); opacity: 0; transform: translateX(0); }
+  95% { clip-path: inset(20% 0 60% 0); opacity: 0.5; transform: translateX(-30px); }
+  97% { clip-path: inset(80% 0 10% 0); opacity: 0.7; transform: translateX(40px); }
+  98% { clip-path: inset(40% 0 50% 0); opacity: 0.4; transform: translateX(-20px); }
+}
+
+@keyframes hero-glitch-anim-h-2 {
+  0%, 96%, 100% { clip-path: inset(50% 0 50% 0); opacity: 0; transform: translateX(0); }
+  97% { clip-path: inset(10% 0 80% 0); opacity: 0.6; transform: translateX(30px); }
+  98% { clip-path: inset(60% 0 20% 0); opacity: 0.8; transform: translateX(-40px); }
+  99% { clip-path: inset(30% 0 60% 0); opacity: 0.5; transform: translateX(20px); }
+}
+
+@keyframes hero-glitch-anim-v {
+  0%, 95%, 100% { clip-path: inset(0 50% 0 50%); opacity: 0; transform: translateY(0); }
+  96% { clip-path: inset(0 20% 0 60%); opacity: 0.5; transform: translateY(-40px); }
+  97% { clip-path: inset(0 75% 0 10%); opacity: 0.7; transform: translateY(30px); }
+  98% { clip-path: inset(0 40% 0 45%); opacity: 0.4; transform: translateY(-20px); }
+}
+
+@keyframes hero-glitch-anim-v-2 {
+  0%, 95%, 100% { clip-path: inset(0 50% 0 50%); opacity: 0; transform: translateY(0); }
+  96% { clip-path: inset(0 60% 0 20%); opacity: 0.6; transform: translateY(40px); }
+  97% { clip-path: inset(0 15% 0 80%); opacity: 0.5; transform: translateY(-30px); }
+  98% { clip-path: inset(0 50% 0 35%); opacity: 0.7; transform: translateY(20px); }
+}
+
+@keyframes hero-glitch-anim-box {
+  0%, 95%, 100% { opacity: 0; clip-path: inset(0); transform: translate(0); }
+  96% { opacity: 0.8; clip-path: inset(20% 60% 70% 30%); transform: translate(15px, -15px); filter: invert(1); }
+  97% { opacity: 0.9; clip-path: inset(80% 10% 10% 80%); transform: translate(-25px, 25px); filter: hue-rotate(90deg); }
+  98% { opacity: 0.6; clip-path: inset(40% 40% 50% 40%); transform: translate(20px, 5px); }
+  99% { opacity: 0.7; clip-path: inset(10% 80% 80% 10%); transform: translate(-10px, -20px); filter: invert(1); }
+}
+
+@keyframes hero-glitch-anim-box-2 {
+  0%, 95%, 100% { opacity: 0; clip-path: inset(0); transform: translate(0); }
+  96% { opacity: 0.7; clip-path: inset(60% 20% 30% 70%); transform: translate(-15px, 15px); }
+  97% { opacity: 0.8; clip-path: inset(15% 75% 75% 15%); transform: translate(25px, -25px); }
+  98% { opacity: 0.5; clip-path: inset(50% 50% 40% 40%); transform: translate(-20px, -5px); }
+  99% { opacity: 0.6; clip-path: inset(85% 5% 5% 85%); transform: translate(10px, 20px); }
+}
+
+@keyframes hero-glitch-anim-h-3 {
+  0%, 96%, 100% { clip-path: inset(50% 0 50% 0); opacity: 0; transform: translateX(0); }
+  97% { clip-path: inset(30% 0 40% 0); opacity: 0.6; transform: translateX(-40px); }
+  98% { clip-path: inset(70% 0 20% 0); opacity: 0.8; transform: translateX(30px); }
+  99% { clip-path: inset(10% 0 80% 0); opacity: 0.5; transform: translateX(-15px); }
+}
+
+@keyframes hero-glitch-anim-v-3 {
+  0%, 95%, 100% { clip-path: inset(0 50% 0 50%); opacity: 0; transform: translateY(0); }
+  96% { clip-path: inset(0 30% 0 50%); opacity: 0.7; transform: translateY(35px); }
+  97% { clip-path: inset(0 80% 0 10%); opacity: 0.5; transform: translateY(-25px); }
+  98% { clip-path: inset(0 20% 0 70%); opacity: 0.8; transform: translateY(15px); }
+}
+
+@keyframes hero-glitch-anim-box-3 {
+  0%, 96%, 100% { opacity: 0; clip-path: inset(0); transform: translate(0); }
+  97% { opacity: 0.8; clip-path: inset(10% 80% 60% 10%); transform: translate(20px, -20px); }
+  98% { opacity: 0.6; clip-path: inset(80% 20% 10% 50%); transform: translate(-30px, 10px); }
+  99% { opacity: 0.9; clip-path: inset(40% 10% 40% 70%); transform: translate(15px, 30px); }
+}
+
+.comic-stroke {
+  -webkit-text-stroke: 2px #fff;
+  color: transparent;
+}
+
+.comic-panel {
+  border: 3px solid #fff;
+  background-color: var(--color-spider-dark);
+  box-shadow: 6px 6px 0px var(--color-neon-red);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+}
+
+.comic-panel:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 10px 10px 0px var(--color-electric-blue);
+}
+
+.comic-shadow-small {
+  box-shadow: 4px 4px 0px var(--color-spider-dark);
+}
+
+.skew-text {
+  transform: skewX(-8deg);
+}
+
+.bg-noise {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+}
